@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Asistente Yape — MVP Final</title>
+    <meta
+      name="claude:search"
+      content="Asistente Yape MVP Final, concepto académico no oficial del Centro de Ayuda de Yape (Enviar y recibir yapeos). Chat con IA que orienta a quien envía o recibe un yapeo que no aparece, pregunta cuando algo es ambiguo, advierte que una captura no confirma un pago y cita la guía oficial. Burbujas de conversación, diseño morado y turquesa."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      :root {
+        --p: #742284;
+        --pt: #742284;
+        --t: #0fccb3;
+        --bg: #fff;
+        --g: #f5f3f5;
+        --card: #fff;
+        --tx: #29242b;
+        --tx2: #716a74;
+        --line: #e6e1e7;
+        --warn: #fff4d6;
+        --warnt: #6b4a00;
+        --fast: 120ms;
+        --base: 200ms;
+        --slow: 300ms;
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --pt: #d9a4e8;
+          --bg: #17131a;
+          --g: #231d27;
+          --card: #1f1a23;
+          --tx: #f3eff4;
+          --tx2: #b3abb6;
+          --line: #3a323d;
+          --warn: #3a2f10;
+          --warnt: #f2d78a;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --pt: #d9a4e8;
+        --bg: #17131a;
+        --g: #231d27;
+        --card: #1f1a23;
+        --tx: #f3eff4;
+        --tx2: #b3abb6;
+        --line: #3a323d;
+        --warn: #3a2f10;
+        --warnt: #f2d78a;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font-family: Poppins, "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+        -webkit-text-size-adjust: 100%;
+      }
+      a {
+        color: var(--pt);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .logo {
+        font-style: italic;
+        font-weight: 700;
+        font-size: 26px;
+        color: var(--p);
+        letter-spacing: -1px;
+        text-decoration: none;
+        position: relative;
+        padding-left: 2px;
+      }
+      :root[data-theme="dark"] .logo {
+        color: var(--pt);
+      }
+      .logo i {
+        position: absolute;
+        top: -6px;
+        left: -8px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--t);
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        font-size: 12px;
+        flex: 1;
+      }
+      nav a {
+        color: var(--tx);
+        text-decoration: none;
+      }
+      .blk {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        color: var(--tx2);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .hero {
+        background: var(--p);
+        color: #fff;
+        padding: 22px 20px 26px;
+      }
+      .hero .in {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .hero small {
+        display: block;
+        opacity: 0.85;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(24px, 4vw, 34px);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        line-height: 1.15;
+      }
+      .ico {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        background: #9a55a9;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        border-bottom: 6px solid var(--t);
+      }
+      .hero p {
+        margin: 10px 0 0;
+        max-width: 640px;
+        opacity: 0.92;
+        font-size: 15px;
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px 40px;
+        display: grid;
+        gap: 24px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 960px) {
+        main {
+          grid-template-columns: minmax(0, 1fr) 380px;
+          align-items: start;
+          padding-top: 32px;
+        }
+      }
+      .bot {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(116, 34, 132, 0.1);
+        padding: 24px;
+      }
+      .bh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: var(--pt);
+        font-size: 14px;
+      }
+      .brand b {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--t);
+      }
+      .pill {
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: var(--g);
+        color: var(--tx2);
+      }
+      .bot h2 {
+        margin: 14px 0 4px;
+        font-size: clamp(22px, 3vw, 28px);
+        line-height: 1.2;
+      }
+      .lead {
+        margin: 0 0 16px;
+        color: var(--tx2);
+        font-size: 15px;
+      }
+      .log {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .u {
+        align-self: flex-end;
+        max-width: 85%;
+        background: var(--p);
+        color: #fff;
+        border-radius: 16px 16px 4px 16px;
+        padding: 10px 14px;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .ai {
+        align-self: stretch;
+        background: var(--g);
+        border-radius: 16px;
+        padding: 6px 16px 14px;
+        border: 1px solid var(--line);
+      }
+      .u,
+      .ai,
+      .sec {
+        animation: up var(--base) var(--ease) both;
+      }
+      .sec {
+        padding-top: 12px;
+        animation-duration: var(--slow);
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .sec h3 {
+        margin: 0 0 6px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--pt);
+      }
+      .sec p,
+      .sec li {
+        font-size: 15px;
+        margin: 0 0 4px;
+        overflow-wrap: anywhere;
+      }
+      .sec ol,
+      .sec ul {
+        margin: 0;
+        padding-left: 22px;
+      }
+      .tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        animation: up var(--base) var(--ease) both;
+      }
+      .tag {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: rgba(15, 204, 179, 0.18);
+        color: var(--tx);
+      }
+      .tag.w {
+        background: var(--warn);
+        color: var(--warnt);
+      }
+      .ask {
+        background: var(--card);
+        border-left: 4px solid var(--t);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-weight: 500;
+      }
+      .src {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .src a {
+        display: block;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 13px;
+        text-decoration: none;
+        color: var(--tx);
+        overflow-wrap: anywhere;
+        transition: border-color var(--fast);
+      }
+      .src a:hover {
+        border-color: var(--p);
+      }
+      .src a b {
+        color: var(--pt);
+      }
+      .wa {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--tx2);
+      }
+      details.int {
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      details.int summary {
+        cursor: pointer;
+        color: var(--pt);
+        font-weight: 600;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 12px;
+        margin: 8px 0 0;
+      }
+      dt {
+        color: var(--tx2);
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .typing {
+        align-self: flex-start;
+        background: var(--g);
+        border-radius: 16px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--tx2);
+        animation: up var(--base) var(--ease) both;
+      }
+      .dots {
+        display: flex;
+        gap: 4px;
+      }
+      .dots i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--p);
+        animation: bl 1s infinite ease-in-out;
+      }
+      .dots i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .dots i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes bl {
+        0%,
+        80%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.8);
+        }
+        40% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .comp {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        padding: 8px;
+        background: var(--card);
+        transition: border-color var(--base);
+      }
+      .comp:focus-within {
+        border-color: var(--p);
+      }
+      textarea {
+        flex: 1;
+        border: 0;
+        outline: 0;
+        resize: none;
+        background: transparent;
+        color: var(--tx);
+        font: inherit;
+        font-size: 16px;
+        min-height: 52px;
+        max-height: 160px;
+        padding: 6px 8px;
+      }
+      .go {
+        border: 0;
+        background: var(--p);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 12px;
+        padding: 12px 20px;
+        min-height: 48px;
+        cursor: pointer;
+        transition:
+          transform var(--fast),
+          opacity var(--fast);
+      }
+      .go:active {
+        transform: scale(0.97);
+      }
+      .go:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .ex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .ex button {
+        font: inherit;
+        font-size: 13px;
+        text-align: left;
+        background: var(--g);
+        color: var(--tx);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition:
+          background var(--fast),
+          transform var(--fast);
+      }
+      .ex button:hover {
+        background: rgba(15, 204, 179, 0.18);
+      }
+      .ex button:active {
+        transform: scale(0.97);
+      }
+      .note {
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: var(--tx2);
+      }
+      aside {
+        display: grid;
+        gap: 16px;
+      }
+      .safe {
+        background: var(--g);
+        border-radius: 16px;
+        padding: 16px 18px;
+      }
+      .safe h3 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        color: var(--pt);
+      }
+      .safe ul {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 14px;
+      }
+      .faq h3 {
+        margin: 4px 0 8px;
+        font-size: 15px;
+      }
+      details.f {
+        border-bottom: 1px solid var(--line);
+      }
+      details.f > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 12px 2px;
+        font-weight: 600;
+        color: var(--pt);
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      details.f > summary::-webkit-details-marker {
+        display: none;
+      }
+      details.f > summary::after {
+        content: "⌄";
+        transition: transform var(--base) var(--ease);
+      }
+      details.f[open] > summary::after {
+        transform: rotate(180deg);
+      }
+      details.f .b {
+        padding: 0 2px 10px;
+        animation: up var(--base) var(--ease) both;
+      }
+      details.f .b a {
+        display: block;
+        padding: 6px 0;
+        font-size: 13px;
+        color: var(--tx);
+        text-decoration: none;
+        border-top: 1px solid var(--line);
+      }
+      details.f .b a:hover {
+        color: var(--pt);
+      }
+      footer {
+        background: var(--p);
+        color: #fff;
+        padding: 20px;
+        font-size: 12px;
+        text-align: center;
+      }
+      footer p {
+        margin: 0 auto;
+        max-width: 700px;
+        opacity: 0.92;
+      }
+      @media (max-width: 700px) {
+        nav {
+          display: none;
+        }
+        .top {
+          justify-content: space-between;
+        }
+        .bot {
+          padding: 18px 16px;
+          border-radius: 16px;
+        }
+        .go {
+          padding: 12px 16px;
+        }
+        .u {
+          max-width: 92%;
+        }
+        main {
+          padding: 16px 14px 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-delay: 0ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      :root {
+        --lav: #f6f0f8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --lav: #2a2230;
+        }
+      }
+      :root[data-theme="dark"] {
+        --lav: #2a2230;
+      }
+      .chat {
+        background: var(--lav);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .chat .log {
+        margin: 0;
+        gap: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        animation: up var(--base) var(--ease) both;
+        max-width: 100%;
+      }
+      .row.me {
+        align-self: flex-end;
+        max-width: 85%;
+      }
+      .row.me .u {
+        max-width: none;
+        animation: none;
+      }
+      .av {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--p);
+        color: #fff;
+        font-style: italic;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        border-bottom: 3px solid var(--t);
+      }
+      .bub {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px 18px 18px 18px;
+        padding: 4px 16px 14px;
+        box-shadow: 0 1px 3px rgba(116, 34, 132, 0.1);
+        max-width: min(100%, 600px);
+        min-width: 0;
+      }
+      .bub p {
+        margin: 0;
+      }
+      .u {
+        border-radius: 18px 18px 4px 18px;
+      }
+      .sec h3 {
+        margin-bottom: 4px;
+      }
+      .sec .main {
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .steps {
+        list-style: none;
+        padding: 0 !important;
+        counter-reset: s;
+      }
+      .steps li {
+        counter-increment: s;
+        display: flex;
+        gap: 10px;
+        margin-bottom: 8px !important;
+      }
+      .steps li::before {
+        content: counter(s);
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--p);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        display: grid;
+        place-items: center;
+        margin-top: 1px;
+      }
+      .imp {
+        background: var(--warn);
+        border-radius: 10px;
+        padding: 8px 12px;
+        margin-top: 12px;
+      }
+      .imp h3 {
+        color: var(--warnt);
+      }
+      .imp p {
+        color: var(--warnt);
+      }
+      details.more {
+        font-size: 14px;
+      }
+      details.more summary {
+        cursor: pointer;
+        color: var(--pt);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      details.more ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      details.more li {
+        font-size: 14px;
+      }
+      .qrs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 0 0 36px;
+        animation: up var(--base) var(--ease) both;
+      }
+      .qrs button {
+        font: inherit;
+        font-size: 14px;
+        background: var(--card);
+        color: var(--pt);
+        border: 1.5px solid var(--p);
+        border-radius: 99px;
+        padding: 8px 16px;
+        min-height: 40px;
+        cursor: pointer;
+        transition:
+          background var(--fast),
+          transform var(--fast);
+      }
+      .qrs button:hover {
+        background: var(--g);
+      }
+      .qrs button:active {
+        transform: scale(0.96);
+      }
+      .typing {
+        background: var(--card);
+        border: 1px solid var(--line);
+        margin-left: 36px;
+      }
+      .src a {
+        font-size: 12.5px;
+        padding: 6px 10px;
+      }
+      @media (max-width: 700px) {
+        .chat {
+          padding: 10px;
+        }
+        .row.me {
+          max-width: 92%;
+        }
+        .bub {
+          padding: 2px 14px 12px;
+        }
+        .qrs {
+          padding-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a
+        class="logo"
+        href="https://www.yape.com.pe"
+        target="_blank"
+        rel="noopener"
+        aria-label="Yape"
+        ><i></i>yape</a
+      >
+      <nav>
+        <a href="https://www.yape.com.pe">Sobre nosotros</a
+        ><a href="https://www.yape.com.pe">Para ti</a
+        ><a href="https://www.yape.com.pe">Para Negocios</a
+        ><a href="https://www.yape.com.pe/preguntas-frecuentes"
+          >Centro de ayuda</a
+        >
+      </nav>
+      <a
+        class="blk"
+        href="https://www.yape.com.pe"
+        target="_blank"
+        rel="noopener"
+        >Bloquea tu cuenta</a
+      >
+    </header>
+    <section class="hero">
+      <div class="in">
+        <small>‹ Centro de ayuda</small>
+        <h1>
+          <span class="ico" aria-hidden="true">▦</span>Enviar y recibir yapeos
+        </h1>
+        <p>
+          Cuéntanos qué pasó con tu yapeo y encuentra qué revisar y cuál es el
+          siguiente paso.
+        </p>
+      </div>
+    </section>
+    <main>
+      <section class="bot" aria-label="Asistente Yape">
+        <div class="bh">
+          <span class="brand"><b></b>Asistente Yape</span
+          ><span class="pill">Concepto académico no oficial · MVP Final</span>
+        </div>
+        <h2>¿Tu yapeo no aparece?</h2>
+        <p class="lead">
+          Cuéntanos qué pasó. Te ayudaremos a encontrar el siguiente paso.
+        </p>
+        <div class="chat">
+          <div class="log" id="log" aria-live="polite"></div>
+        </div>
+        <div class="comp">
+          <textarea
+            id="q"
+            rows="2"
+            placeholder="Escribe aquí lo que ocurrió con tu yapeo..."
+            aria-label="Describe lo que ocurrió con tu yapeo"
+          ></textarea>
+          <button class="go" id="go">Consultar</button>
+        </div>
+        <div class="ex" id="ex"></div>
+        <p class="note">
+          Este asistente brinda orientación. No consulta tus movimientos ni
+          confirma transacciones. No compartas claves, códigos OTP, datos de
+          tarjeta ni tu DNI. No está conectado a los sistemas de Yape ni del
+          BCP.
+        </p>
+      </section>
+      <aside>
+        <div class="safe">
+          <h3>Para tu seguridad</h3>
+          <ul>
+            <li>
+              Una captura de pantalla puede ser falsa: verifica en tu app de
+              Yape.
+            </li>
+            <li>Revisa tus movimientos y si aumentó tu saldo.</li>
+            <li>
+              Activa las notificaciones para estar atento a tus movimientos.
+            </li>
+          </ul>
+        </div>
+        <div class="faq">
+          <h3>Preguntas frecuentes</h3>
+          <div id="faq"></div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <p>
+        Prototipo académico no oficial, creado con fines educativos. No
+        pertenece ni está conectado a Yape ni al BCP. Fuentes consultadas el 12
+        de diciembre de 2026.
+      </p>
+    </footer>
+    <script>
+      const BASE = "https://www.yape.com.pe/preguntas-frecuentes/";
+      const SRC = {
+        A: {
+          t: "Recibí un yapeo y no lo veo en mis movimientos",
+          u:
+            BASE +
+            "enviar-y-recibir-yapeos/que-hago-si-me-hicieron-un-yapeo-y-no-lo-veo-en-mis-movimientos",
+        },
+        B: {
+          t: "Cómo identifico un yapeo falso",
+          u: BASE + "enviar-y-recibir-yapeos/como-identifico-un-yapeo-falso",
+        },
+        C: {
+          t: "Contacto oficial de Yape",
+          u: BASE + "temas-urgentes/cual-es-el-numero-de-contacto-de-yape",
+        },
+        D: {
+          t: "El yapeo que hice no se ve en mis movimientos",
+          u:
+            BASE +
+            "enviar-y-recibir-yapeos/que-hago-si-hice-un-yapeo-y-no-lo-veo-en-mis-movimientos",
+        },
+        E: {
+          t: "No llega un yapeo que envié",
+          u: BASE + "in-app/que-hago-si-no-llega-un-yapeo-que-envie-hice",
+        },
+      };
+      const CAT = BASE + "enviar-y-recibir-yapeos";
+      const FAQ = [
+        [
+          "Cómo usar el QR",
+          [
+            ["¿Cualquier persona puede pagarme con QR?"],
+            ["¿Cómo cobro con Yape utilizando mi QR?"],
+          ],
+        ],
+        [
+          "Cómo Yapear",
+          [
+            ["¿Cómo comparto mi constancia de yapeos?"],
+            ["¿Cómo hago un pago a uno de mis contactos desde Yape?"],
+          ],
+        ],
+        [
+          "Consultas sobre yapeos",
+          [
+            ["¿Cómo identifico un yapeo falso?", "B"],
+            ["¿Cómo veo mi historial de movimientos o yapeos?"],
+            ["¿Cuánto demora en llegar el dinero en un yapeo de otros bancos?"],
+          ],
+        ],
+        [
+          "Dificultades al yapear",
+          [
+            [
+              "¿Qué hago si me hicieron un yapeo y no lo veo en mis movimientos?",
+              "A",
+            ],
+            [
+              "¿Qué hago si el yapeo que hice no se ve en mis movimientos?",
+              "D",
+            ],
+            ["¿Qué hago si no llega un yapeo que envié/hice?", "E"],
+          ],
+        ],
+        [
+          "Compras por Internet",
+          [
+            [
+              "¿Qué hago si me figura el mensaje “Para realizar este yapeo, activa la opción compras por internet”?",
+            ],
+          ],
+        ],
+        [
+          "Interoperabilidad",
+          [["¿Puedo yapear a Plin o a gente que no tiene Yape?"]],
+        ],
+        ["Temas urgentes", [["¿Cuál es el número de contacto de Yape?", "C"]]],
+      ];
+      const EX = [
+        "Mi yapeo no aparece",
+        "Me mostraron una captura, pero no veo el dinero",
+        "Le envié un yapeo a mi hermano y dice que no le llegó",
+      ];
+      const SYS = `Eres el motor de orientación de «Asistente Yape» (concepto académico no oficial). Orientas a quien ENVÍA o RECIBE un yapeo que no aparece. No tienes acceso a cuentas, saldos ni transacciones.
+
+BASE OFICIAL (única fuente permitida; no inventes nada fuera de ella):
+[A] RECEPTOR, «Qué hago si me hicieron un yapeo y no lo veo»: cuando alguien muestra un yapeo, revisar si aparece en su app o si aumentó su saldo. Si también usa otra billetera digital o tarjeta, comprobar si el dinero llegó allí por confusión. La guía distingue usuarios registrados con tarjeta y sin tarjeta (Yape con DNI) y contempla revisar los movimientos de la tarjeta cuando corresponda. Si la operación se hizo desde una entidad externa a Yape, puede tardar unos minutos.
+[B] Comprobantes falsos: una pantalla o captura falsa puede usarse para aparentar un pago. La verificación se hace desde la app y sus movimientos; también se puede revisar si aumentó el saldo con la opción correspondiente. Yape recomienda activar notificaciones para estar atento a los movimientos.
+[C] Contacto: canal de WhatsApp oficial +51 939 339 299; recibe mensajes, no llamadas. No está integrado a este asistente.
+[D] EMISOR, «El yapeo que hice no se ve en mis movimientos»: enviar dinero a alguien fuera de Yape puede tomar unos minutos. La guía distingue registro con tarjeta o sin tarjeta (Yape con DNI). Revisar si el movimiento se ve en el app del banco, financiera o caja. Si el movimiento aparece, el yapeo fue enviado aunque no se vea en Yape: pedir a la otra persona que revise de nuevo sus movimientos o si aumentó su saldo. Si no aparece, según la guía el yapeo no fue enviado y el dinero sigue en su cuenta. Si viene de Plin u otra entidad que no es Yape, contactarse con esa entidad.
+[E] EMISOR, «No llega un yapeo que envié/hice»: enviar desde o hacia otra entidad que no sea Yape puede tomar unos minutos; esperar. La guía da indicaciones según el tipo de Yape (con BCP u otro banco, o Yape con DNI sin tarjeta), cuyo detalle no tienes: remite a la guía. Si el emisor ve el movimiento pero el dinero no le llegó a la otra persona, confirmar con ella la cuenta destino: quizá tenga más de un Yape o cuenta en otras billeteras y el dinero llegó ahí por confusión.
+
+REGLAS DE CONTENIDO:
+- No afirmes ni niegues que un pago llegó; no confirmes transacciones; una captura no confirma una transferencia; no recomiendes confiar en comprobantes de terceros. No inventes pasos, plazos, estados ni reversos.
+- Nunca pidas claves, OTP, datos de tarjeta, DNI, datos personales ni capturas. Si el usuario comparte algo sensible, dile en «important» que no lo comparta.
+- Receptor → route receiver_verification (fuentes A y B; si hay captura o comprobante, safety_warning=true y prioriza B). Emisor → route sender_verification (fuentes D y E): distingue en los pasos «si ves el movimiento en tus movimientos» de «si no lo ves».
+- Si el rol o la situación son ambiguos, o el usuario solo dice que espera un yapeo sin más datos: needs_clarification=true, route=clarify y UNA sola pregunta corta (p. ej. «¿Tú enviaste el yapeo o esperabas recibirlo?» o «¿Ya te avisaron o no lo ves en tus movimientos?»). Da 2-3 quick_replies, cortas y redactadas como las diría el usuario. No asumas el rol.
+- Con el contexto de mensajes previos, NUNCA repitas preguntas ya contestadas ni reexplicas lo ya dicho: aporta solo lo nuevo. Si cambia de tema o de rol, adáptate.
+- Pedidos de entrar a su cuenta, ver movimientos, devolver, cancelar o verificar si alguien tiene cuenta: route=support_channel, scope=needs_support_channel, intent=account_access_or_reversal_request, source_ids=["C"]. Explica en una frase que no tienes acceso a cuentas ni puedes ejecutar operaciones y ofrece el WhatsApp oficial.
+- Ajeno a yapeos: scope=out_of_scope, route=out_of_scope, amable y breve.
+- Responde en el idioma del usuario (español por defecto), cercano, sin lenguaje técnico.
+
+REGLAS DE BREVEDAD (prioridad alta): lo más importante primero. «understood» ≤20 palabras. «main_action» una sola frase ≤25 palabras con la acción principal. «steps» 2-4 pasos de ≤18 palabras. «important» ≤25 palabras o null (solo si es seguridad o condición relevante; no repitas advertencias). «more» 0-3 detalles secundarios de ≤25 palabras (para desplegar). Sin rellenos ni introducciones.
+
+SALIDA: responde ÚNICAMENTE un objeto JSON válido, sin markdown ni texto extra, con estas claves exactas:
+{"actor":"receiver|sender|unknown","intent":"incoming_payment_not_visible|fake_receipt_suspicion|sent_payment_not_visible_to_me|sent_payment_not_received_by_other|ambiguous|account_access_or_reversal_request|contact_support|other","needs_clarification":boolean,"clarifying_question":string|null,"quick_replies":[string],"route":"receiver_verification|sender_verification|clarify|support_channel|out_of_scope","understood":string,"main_action":string|null,"steps":[string],"important":string|null,"more":[string],"source_ids":["A","B","C","D","E"],"safety_warning":boolean,"scope":"in_scope|needs_support_channel|out_of_scope","follow_up":string|null}
+Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuentes realmente aplicadas. follow_up solo si aporta (una pregunta corta) o null.`;
+      const L = {
+        actor: {
+          receiver: "Receptor (espera recibir dinero)",
+          sender: "Emisor (envió dinero)",
+          unknown: "Aún no identificado",
+        },
+        intent: {
+          incoming_payment_not_visible: "Yapeo recibido que no se ve",
+          fake_receipt_suspicion: "Posible comprobante falso",
+          sent_payment_not_visible_to_me:
+            "Yapeo enviado que no veo en mis movimientos",
+          sent_payment_not_received_by_other:
+            "Yapeo enviado que la otra persona no ve",
+          ambiguous: "Consulta ambigua",
+          account_access_or_reversal_request: "Pedido de acceso o reversión",
+          contact_support: "Contacto con soporte",
+          other: "Otro tema",
+        },
+        route: {
+          receiver_verification: "Verificación del receptor",
+          sender_verification: "Verificación del emisor",
+          clarify: "Pregunta aclaratoria",
+          support_channel: "Canal oficial de soporte",
+          out_of_scope: "Fuera de alcance",
+        },
+        scope: {
+          in_scope: "Dentro del alcance",
+          needs_support_channel: "Requiere canal oficial",
+          out_of_scope: "Fuera de alcance",
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      const h = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      };
+      const log = $("log"),
+        q = $("q"),
+        go = $("go");
+      let hist = [],
+        busy = false,
+        sampleP = null,
+        last = "";
+      const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const toEnd = (e) =>
+        e.scrollIntoView({
+          behavior: reduce ? "auto" : "smooth",
+          block: "nearest",
+        });
+
+      EX.forEach((t) => {
+        const b = h("button", "", t);
+        b.type = "button";
+        b.onclick = () => {
+          q.value = t;
+          send();
+        };
+        $("ex").appendChild(b);
+      });
+      FAQ.forEach(([cat, items]) => {
+        const d = h("details", "f");
+        d.className = "f";
+        d.appendChild(h("summary", "", cat));
+        const b = h("div", "b");
+        items.forEach(([t, s]) => {
+          const a = h("a", "", t);
+          a.href = s ? SRC[s].u : CAT;
+          a.target = "_blank";
+          a.rel = "noopener";
+          b.appendChild(a);
+        });
+        d.appendChild(b);
+        $("faq").appendChild(d);
+      });
+
+       function getSample() {
+        return Promise.resolve(async (msgs) => {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ msgs }),
+          });
+          if (!res.ok) throw new Error("server_error");
+          return await res.json();
+        });
+      }
+      function parse(txt) {
+        const s = String(txt || "").replace(/```json|```/g, "");
+        const a = s.indexOf("{"),
+          b = s.lastIndexOf("}");
+        if (a < 0 || b < a) return null;
+        let o;
+        try {
+          o = JSON.parse(s.slice(a, b + 1));
+        } catch (e) {
+          return null;
+        }
+        if (
+          !o ||
+          typeof o !== "object" ||
+          !(o.route in L.route) ||
+          !(o.scope in L.scope) ||
+          typeof o.understood !== "string"
+        )
+          return null;
+        const A = (v) =>
+          (Array.isArray(v) ? v : []).filter(
+            (x) => typeof x === "string" && x.trim(),
+          );
+        const S = (v) => (typeof v === "string" && v.trim() ? v : null);
+        o.steps = A(o.steps).slice(0, 4);
+        o.more = A(o.more).slice(0, 3);
+        o.quick_replies = A(o.quick_replies).slice(0, 3);
+        o.source_ids = A(o.source_ids).filter((x) => SRC[x]);
+        o.main_action = S(o.main_action);
+        o.important = S(o.important);
+        o.follow_up = S(o.follow_up);
+        o.clarifying_question = S(o.clarifying_question);
+        o.needs_clarification =
+          o.needs_clarification === true && !!o.clarifying_question;
+        return o;
+      }
+      function toMsgs(extra) {
+        const all = hist.concat(extra);
+        return all.map((m, i) =>
+          i === 0
+            ? {
+                role: "user",
+                content:
+                  SYS +
+                  "\n\n--- CONVERSACIÓN ---\nMensaje del usuario: " +
+                  m.content,
+              }
+            : m,
+        );
+      }
+      async function ask(text) {
+        const sample = await getSample();
+        if (!sample) {
+          const e = new Error("na");
+          e.code = "na";
+          throw e;
+        }
+        const u = { role: "user", content: text };
+        let msgs = toMsgs([u]);
+        let r = await sample(msgs, { cache: false });
+        let o = parse(r.text);
+        if (!o) {
+          msgs = msgs.concat([
+            { role: "assistant", content: String(r.text || "") },
+            {
+              role: "user",
+              content:
+                "Tu respuesta no fue un JSON válido con el esquema indicado. Responde de nuevo SOLO con el objeto JSON, sin texto adicional.",
+            },
+          ]);
+          r = await sample(msgs, { cache: false });
+          o = parse(r.text);
+        }
+        if (!o) throw new Error("invalid");
+        hist.push(u, { role: "assistant", content: JSON.stringify(o) });
+        return o;
+      }
+      function wa(p) {
+        p.appendChild(
+          h(
+            "p",
+            "wa",
+            "WhatsApp oficial de Yape: +51 939 339 299 (recibe mensajes, no llamadas; no está integrado a este asistente).",
+          ),
+        );
+      }
+      function render(o, msg) {
+        const row = h("div", "row"),
+          av = h("span", "av", "y");
+        av.setAttribute("aria-hidden", "true");
+        const c = h("div", "bub");
+        row.append(av, c);
+        let i = 0;
+        const sec = (t, cls) => {
+          const s = h("section", "sec" + (cls ? " " + cls : ""));
+          s.style.animationDelay = i++ * 80 + "ms";
+          if (t) s.appendChild(h("h3", "", t));
+          c.appendChild(s);
+          return s;
+        };
+        sec("Lo que entendí").appendChild(h("p", "", o.understood));
+        if (o.needs_clarification)
+          sec(null).appendChild(h("p", "ask", o.clarifying_question));
+        else {
+          if (o.main_action)
+            sec("Qué debes hacer").appendChild(h("p", "main", o.main_action));
+          if (o.steps.length) {
+            const s = sec("Pasos para resolverlo"),
+              l = h("ol", "steps");
+            o.steps.forEach((x) => l.appendChild(h("li", "", x)));
+            s.appendChild(l);
+          }
+          if (o.important)
+            sec("Importante", "imp").appendChild(h("p", "", o.important));
+          if (o.more.length) {
+            const s = sec(null),
+              d = h("details", "more"),
+              l = h("ul");
+            d.appendChild(h("summary", "", "Ver más detalles"));
+            o.more.forEach((x) => l.appendChild(h("li", "", x)));
+            d.appendChild(l);
+            s.appendChild(d);
+          }
+        }
+        if (o.source_ids.length) {
+          const s = sec("Fuente oficial"),
+            d = h("div", "src");
+          o.source_ids.forEach((k) => {
+            const a = h("a");
+            a.href = SRC[k].u;
+            a.target = "_blank";
+            a.rel = "noopener";
+            a.appendChild(h("b", "", "Fuente " + k + " · "));
+            a.appendChild(document.createTextNode(SRC[k].t));
+            d.appendChild(a);
+          });
+          s.appendChild(d);
+          if (o.source_ids.includes("C") || o.route === "support_channel")
+            wa(s);
+        }
+        if (o.follow_up && !o.needs_clarification)
+          sec(null).appendChild(h("p", "ask", o.follow_up));
+        const dt = h("details", "int");
+        dt.appendChild(h("summary", "", "Cómo interpretamos tu consulta"));
+        const dl = h("dl");
+        [
+          ["Mensaje recibido", msg],
+          ["Rol identificado", L.actor[o.actor] || L.actor.unknown],
+          ["Tipo de problema", L.intent[o.intent] || L.intent.other],
+          ["¿Hizo falta aclaración?", o.needs_clarification ? "Sí" : "No"],
+          ["Ruta seleccionada", L.route[o.route]],
+          [
+            "Guía oficial aplicada",
+            o.source_ids.length
+              ? o.source_ids.map((k) => "Fuente " + k).join(", ")
+              : "Ninguna",
+          ],
+        ].forEach(([k, v]) => {
+          dl.appendChild(h("dt", "", k));
+          dl.appendChild(h("dd", "", v));
+        });
+        dt.appendChild(dl);
+        c.appendChild(dt);
+        const f = document.createDocumentFragment();
+        f.appendChild(row);
+        if (o.quick_replies.length) {
+          const qr = h("div", "qrs");
+          o.quick_replies.forEach((t) => {
+            const b = h("button", "", t);
+            b.type = "button";
+            b.onclick = () => {
+              q.value = t;
+              send();
+            };
+            qr.appendChild(b);
+          });
+          f.appendChild(qr);
+        }
+        return f;
+      }
+      function fail(na) {
+        const c = h("div", "ai"),
+          s = h("section", "sec");
+        s.appendChild(
+          h(
+            "h3",
+            "",
+            na ? "Asistente no disponible" : "No pudimos procesar tu consulta",
+          ),
+        );
+        s.appendChild(
+          h(
+            "p",
+            "",
+            na
+              ? "La capacidad de IA no está disponible en esta vista. No inventaremos una orientación: puedes consultar las guías oficiales directamente."
+              : "Hubo un problema temporal. No inventaremos una orientación. Puedes reintentar o revisar las guías oficiales.",
+          ),
+        );
+        if (!na) {
+          const b = h("button", "go", "Reintentar");
+          b.style.marginTop = "8px";
+          b.onclick = () => {
+            c.remove();
+            q.value = last;
+            send();
+          };
+          s.appendChild(b);
+        }
+        const d = h("div", "src");
+        d.style.marginTop = "10px";
+        Object.keys(SRC).forEach((k) => {
+          const a = h("a");
+          a.href = SRC[k].u;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "Fuente " + k + " · " + SRC[k].t;
+          d.appendChild(a);
+        });
+        s.appendChild(d);
+        wa(s);
+        c.appendChild(s);
+        return c;
+      }
+      async function send() {
+        const text = q.value.trim();
+        if (!text || busy) return;
+        busy = true;
+        go.disabled = true;
+        last = text;
+        q.value = "";
+        $("ex").style.display = "none";
+        log.querySelectorAll(".qrs").forEach((x) => x.remove());
+        const ur = h("div", "row me");
+        ur.appendChild(h("div", "u", text));
+        log.appendChild(ur);
+        const ty = h("div", "typing");
+        ty.setAttribute("role", "status");
+        const dots = h("span", "dots");
+        dots.append(h("i"), h("i"), h("i"));
+        const lb = h("span", "", "Consulta recibida…");
+        ty.append(dots, lb);
+        log.appendChild(ty);
+        toEnd(ty);
+        const t1 = setTimeout(
+            () => (lb.textContent = "Interpretando tu consulta…"),
+            900,
+          ),
+          t2 = setTimeout(
+            () => (lb.textContent = "Preparando la orientación…"),
+            2200,
+          );
+        let node;
+        try {
+          const o = await ask(text);
+          node = render(o, text);
+        } catch (e) {
+          node = fail(e && e.code === "na");
+          if (e && e.code === "not_granted") node = fail(true);
+        }
+        clearTimeout(t1);
+        clearTimeout(t2);
+        ty.remove();
+        log.appendChild(node);
+        toEnd(log.lastElementChild);
+        busy = false;
+        go.disabled = false;
+        q.focus({ preventScroll: true });
+      }
+      (function () {
+        const r = h("div", "row"),
+          a = h("span", "av", "y"),
+          b = h("div", "bub");
+        b.appendChild(
+          h(
+            "p",
+            "",
+            "Hola, cuéntame qué pasó con tu yapeo y te digo qué revisar primero.",
+          ),
+        );
+        b.style.paddingTop = "10px";
+        r.append(a, b);
+        log.appendChild(r);
+      })();
+      go.onclick = send;
+      q.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          send();
+        }
+      });
+    </script>
+  </body>
+</html>
