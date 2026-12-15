@@ -2,10 +2,10 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Asistente Yape — MVP Final</title>
+    <title>Asistente Yape</title>
     <meta
       name="claude:search"
-      content="Asistente Yape MVP Final, concepto académico no oficial del Centro de Ayuda de Yape (Enviar y recibir yapeos). Chat con IA que orienta a quien envía o recibe un yapeo que no aparece, pregunta cuando algo es ambiguo, advierte que una captura no confirma un pago y cita la guía oficial. Burbujas de conversación, diseño morado y turquesa."
+      content="Asistente Yape: prototipo independiente y no oficial de orientación para el Centro de Ayuda de Yape (Enviar y recibir yapeos). Chat con IA que ayuda a quien envía o recibe un yapeo que no aparece o que se hizo por error, advierte que una captura no confirma un pago y enlaza la guía oficial. Diseño claro, morado y turquesa."
     />
     <meta
       name="viewport"
@@ -38,20 +38,7 @@
         padding-bottom: env(safe-area-inset-bottom, 0px);
         color-scheme: light;
       }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --pt: #d9a4e8;
-          --bg: #17131a;
-          --g: #231d27;
-          --card: #1f1a23;
-          --tx: #f3eff4;
-          --tx2: #b3abb6;
-          --line: #3a323d;
-          --warn: #3a2f10;
-          --warnt: #f2d78a;
-          color-scheme: dark;
-        }
-      }
+
       :root[data-theme="dark"] {
         --pt: #d9a4e8;
         --bg: #17131a;
@@ -593,11 +580,7 @@
       :root {
         --lav: #f6f0f8;
       }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --lav: #2a2230;
-        }
-      }
+
       :root[data-theme="dark"] {
         --lav: #2a2230;
       }
@@ -766,6 +749,180 @@
           padding-left: 0;
         }
       }
+
+      :root {
+        --bg: #f7f6fa;
+        --card: #fff;
+        --line: #e8e5f0;
+        --g: #f1eef6;
+        --lav: #f4effa;
+        --chat: #fbfafd;
+        --sh: 0 8px 28px rgba(80, 40, 110, 0.08);
+      }
+      :root[data-theme="dark"] {
+        --bg: #1c1727;
+        --card: #262033;
+        --line: #3a3150;
+        --g: #2f2740;
+        --lav: #32283f;
+        --chat: #211b2d;
+        --tx: #f1edf7;
+        --tx2: #b8aecb;
+        --pt: #d9a4e8;
+        --sh: 0 8px 28px rgba(0, 0, 0, 0.28);
+      }
+      .top {
+        background: var(--card);
+      }
+      .tg {
+        flex: none;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--tx);
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: background var(--fast);
+      }
+      .tg:hover {
+        background: var(--g);
+      }
+      .hero {
+        padding: 16px 20px 18px;
+        background: linear-gradient(120deg, #742284, #8b3a9d);
+      }
+      .bot {
+        box-shadow: var(--sh);
+        border-radius: 22px;
+      }
+      .chat {
+        background: var(--chat);
+        border: 1px solid var(--line);
+      }
+      .av {
+        background: none;
+        border: 0;
+        border-radius: 0;
+        width: 32px;
+        height: 32px;
+        display: block;
+        padding: 0;
+      }
+      .av svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .bub {
+        box-shadow:
+          0 1px 2px rgba(80, 40, 110, 0.06),
+          0 4px 14px rgba(80, 40, 110, 0.05);
+      }
+      .u {
+        background: linear-gradient(135deg, #7f2a91, #742284);
+        box-shadow: 0 2px 8px rgba(116, 34, 132, 0.25);
+      }
+      .sec p,
+      .sec li {
+        line-height: 1.55;
+      }
+      .dx {
+        background: var(--lav);
+        border-left: 4px solid var(--p);
+        border-radius: 0 12px 12px 0;
+        padding: 10px 14px 12px !important;
+        margin-top: 12px;
+      }
+      .dx .main {
+        font-weight: 600;
+        font-size: 15.5px;
+      }
+      .steps li {
+        position: relative;
+        padding-bottom: 12px;
+        margin-bottom: 0 !important;
+      }
+      .steps li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 27px;
+        bottom: 3px;
+        width: 2px;
+        background: var(--line);
+      }
+      .src a {
+        border-left: 3px solid var(--t);
+      }
+      .src a b::before {
+        content: "✓ ";
+        color: #0bb59f;
+      }
+      details.int {
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+        font-size: 12px;
+        color: var(--tx2);
+      }
+      details.int summary {
+        color: var(--tx2);
+        font-weight: 500;
+      }
+      .comp {
+        border-radius: 30px;
+        box-shadow: 0 8px 26px rgba(116, 34, 132, 0.16);
+        position: sticky;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 5;
+        padding: 6px 6px 6px 14px;
+      }
+      .go {
+        border-radius: 24px;
+        padding: 12px 22px;
+      }
+      .ex button {
+        min-height: 44px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      }
+      .ex button:hover {
+        transform: translateY(-1px);
+        border-color: var(--p);
+        background: var(--card);
+        box-shadow: 0 4px 12px rgba(116, 34, 132, 0.14);
+      }
+      .safe,
+      .faq {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--sh);
+      }
+      .safe {
+        padding: 16px 18px;
+      }
+      .faq {
+        padding: 8px 18px 4px;
+      }
+      .bub.typing {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        color: var(--tx2);
+        font-size: 13px;
+      }
+      .qrs {
+        padding-left: 40px;
+      }
+      @media (max-width: 700px) {
+        .qrs {
+          padding-left: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -793,6 +950,14 @@
         rel="noopener"
         >Bloquea tu cuenta</a
       >
+      <button
+        class="tg"
+        id="tg"
+        type="button"
+        aria-label="Cambiar entre tema claro y oscuro"
+      >
+        ◐
+      </button>
     </header>
     <section class="hero">
       <div class="in">
@@ -810,7 +975,7 @@
       <section class="bot" aria-label="Asistente Yape">
         <div class="bh">
           <span class="brand"><b></b>Asistente Yape</span
-          ><span class="pill">Concepto académico no oficial · MVP Final</span>
+          ><span class="pill">Prototipo independiente · no oficial</span>
         </div>
         <h2>¿Tu yapeo no aparece?</h2>
         <p class="lead">
@@ -858,9 +1023,9 @@
     </main>
     <footer>
       <p>
-        Prototipo académico no oficial, creado con fines educativos. No
-        pertenece ni está conectado a Yape ni al BCP. Fuentes consultadas el 12
-        de diciembre de 2026.
+        Asistente informativo no oficial. Prototipo independiente de
+        orientación: no pertenece ni está conectado a Yape ni al BCP. Fuentes
+        consultadas el 12 de diciembre de 2026.
       </p>
     </footer>
     <script>
@@ -890,6 +1055,12 @@
           t: "No llega un yapeo que envié",
           u: BASE + "in-app/que-hago-si-no-llega-un-yapeo-que-envie-hice",
         },
+        F: {
+          t: "¿Puedo cancelar un pago si me equivoqué de contacto o monto?",
+          u:
+            BASE +
+            "enviar-y-recibir-yapeos/puedo-cancelar-un-pago-si-me-equivoque-de-contacto-o-monto-a-yapear",
+        },
       };
       const CAT = BASE + "enviar-y-recibir-yapeos";
       const FAQ = [
@@ -910,6 +1081,10 @@
         [
           "Consultas sobre yapeos",
           [
+            [
+              "¿Puedo cancelar un pago si me equivoqué de contacto o monto a yapear?",
+              "F",
+            ],
             ["¿Cómo identifico un yapeo falso?", "B"],
             ["¿Cómo veo mi historial de movimientos o yapeos?"],
             ["¿Cuánto demora en llegar el dinero en un yapeo de otros bancos?"],
@@ -948,7 +1123,7 @@
         "Me mostraron una captura, pero no veo el dinero",
         "Le envié un yapeo a mi hermano y dice que no le llegó",
       ];
-      const SYS = `Eres el motor de orientación de «Asistente Yape» (concepto académico no oficial). Orientas a quien ENVÍA o RECIBE un yapeo que no aparece. No tienes acceso a cuentas, saldos ni transacciones.
+      const SYS = `Eres el motor de orientación de «Asistente Yape», un asistente informativo independiente y no oficial. Orientas a quien ENVÍA o RECIBE un yapeo que no aparece o que se hizo por error. No tienes acceso a cuentas, saldos ni transacciones.
 
 BASE OFICIAL (única fuente permitida; no inventes nada fuera de ella):
 [A] RECEPTOR, «Qué hago si me hicieron un yapeo y no lo veo»: cuando alguien muestra un yapeo, revisar si aparece en su app o si aumentó su saldo. Si también usa otra billetera digital o tarjeta, comprobar si el dinero llegó allí por confusión. La guía distingue usuarios registrados con tarjeta y sin tarjeta (Yape con DNI) y contempla revisar los movimientos de la tarjeta cuando corresponda. Si la operación se hizo desde una entidad externa a Yape, puede tardar unos minutos.
@@ -956,22 +1131,28 @@ BASE OFICIAL (única fuente permitida; no inventes nada fuera de ella):
 [C] Contacto: canal de WhatsApp oficial +51 939 339 299; recibe mensajes, no llamadas. No está integrado a este asistente.
 [D] EMISOR, «El yapeo que hice no se ve en mis movimientos»: enviar dinero a alguien fuera de Yape puede tomar unos minutos. La guía distingue registro con tarjeta o sin tarjeta (Yape con DNI). Revisar si el movimiento se ve en el app del banco, financiera o caja. Si el movimiento aparece, el yapeo fue enviado aunque no se vea en Yape: pedir a la otra persona que revise de nuevo sus movimientos o si aumentó su saldo. Si no aparece, según la guía el yapeo no fue enviado y el dinero sigue en su cuenta. Si viene de Plin u otra entidad que no es Yape, contactarse con esa entidad.
 [E] EMISOR, «No llega un yapeo que envié/hice»: enviar desde o hacia otra entidad que no sea Yape puede tomar unos minutos; esperar. La guía da indicaciones según el tipo de Yape (con BCP u otro banco, o Yape con DNI sin tarjeta), cuyo detalle no tienes: remite a la guía. Si el emisor ve el movimiento pero el dinero no le llegó a la otra persona, confirmar con ella la cuenta destino: quizá tenga más de un Yape o cuenta en otras billeteras y el dinero llegó ahí por confusión.
+[F] YAPEO POR ERROR (contacto o monto equivocado): los yapeos se procesan al instante y no se pueden cancelar, revertir ni modificar desde la app. Sí se puede pedir la devolución: en la app de Yape, Centro de Ayuda, elegir ese yapeo, la opción «Me equivoqué al yapear» y pedir que Yape envíe un mensaje a quien lo recibió. La devolución depende de la voluntad de esa persona; Yape no la garantiza.
 
 REGLAS DE CONTENIDO:
 - No afirmes ni niegues que un pago llegó; no confirmes transacciones; una captura no confirma una transferencia; no recomiendes confiar en comprobantes de terceros. No inventes pasos, plazos, estados ni reversos.
 - Nunca pidas claves, OTP, datos de tarjeta, DNI, datos personales ni capturas. Si el usuario comparte algo sensible, dile en «important» que no lo comparta.
-- Receptor → route receiver_verification (fuentes A y B; si hay captura o comprobante, safety_warning=true y prioriza B). Emisor → route sender_verification (fuentes D y E): distingue en los pasos «si ves el movimiento en tus movimientos» de «si no lo ves».
-- Si el rol o la situación son ambiguos, o el usuario solo dice que espera un yapeo sin más datos: needs_clarification=true, route=clarify y UNA sola pregunta corta (p. ej. «¿Tú enviaste el yapeo o esperabas recibirlo?» o «¿Ya te avisaron o no lo ves en tus movimientos?»). Da 2-3 quick_replies, cortas y redactadas como las diría el usuario. No asumas el rol.
-- Con el contexto de mensajes previos, NUNCA repitas preguntas ya contestadas ni reexplicas lo ya dicho: aporta solo lo nuevo. Si cambia de tema o de rol, adáptate.
-- Pedidos de entrar a su cuenta, ver movimientos, devolver, cancelar o verificar si alguien tiene cuenta: route=support_channel, scope=needs_support_channel, intent=account_access_or_reversal_request, source_ids=["C"]. Explica en una frase que no tienes acceso a cuentas ni puedes ejecutar operaciones y ofrece el WhatsApp oficial.
-- Ajeno a yapeos: scope=out_of_scope, route=out_of_scope, amable y breve.
-- Responde en el idioma del usuario (español por defecto), cercano, sin lenguaje técnico.
+- Receptor → route receiver_verification (fuentes A y B; si hay captura o comprobante, safety_warning=true y prioriza B). Emisor → route sender_verification (fuentes D y E): distingue «si ves el movimiento» de «si no lo ves». Yapeo por error → intent mistaken_payment_sent, route sender_verification, fuentes F y C.
+- Si el rol o la situación son ambiguos, o solo dice que espera un yapeo sin más datos: needs_clarification=true, route=clarify y UNA sola pregunta corta (p. ej. «¿Tú enviaste el yapeo o esperabas recibirlo?»). Da 2-3 quick_replies cortas, redactadas como las diría el usuario. No asumas el rol.
+- Con mensajes previos, NUNCA repitas preguntas ya contestadas ni reexpliques lo ya dicho: aporta solo lo nuevo.
+- Pedidos de entrar a su cuenta, ver movimientos, devolver, cancelar o verificar si alguien tiene cuenta: route=support_channel, scope=needs_support_channel, intent=account_access_or_reversal_request, fuentes ["C"].
+- Preguntas sobre quién creó el asistente, qué puede hacer o sus límites, o temas ajenos a yapeos: route=out_of_scope, scope=out_of_scope. Responde amable y profesional: eres un asistente informativo independiente y no oficial, especializado en resolver dudas sobre envío y recepción de yapeos y sus movimientos; no perteneces a Yape ni al BCP. Cierra invitándolo a contar qué pasó con su yapeo (en follow_up). No des detalles sobre quién lo desarrolló ni su contexto de creación: solo que es un prototipo independiente.
+- Responde en el idioma del usuario (español por defecto) y cuida la ortografía y las tildes.
 
-REGLAS DE BREVEDAD (prioridad alta): lo más importante primero. «understood» ≤20 palabras. «main_action» una sola frase ≤25 palabras con la acción principal. «steps» 2-4 pasos de ≤18 palabras. «important» ≤25 palabras o null (solo si es seguridad o condición relevante; no repitas advertencias). «more» 0-3 detalles secundarios de ≤25 palabras (para desplegar). Sin rellenos ni introducciones.
+TONO Y REDACCIÓN (prioridad alta): cercano, empático y claro, sin sonar robótico ni frío; frases cortas, sin tecnicismos ni rellenos.
+- «understood» (≤30 palabras): empieza validando con calidez si el problema es estresante (yapeo por error, dinero que no ves) y confirma lo que entendiste. Ejemplo de tono: «Entiendo la preocupación: yapeaste a otro número por error y quieres saber qué se puede hacer.» Sin dramatizar.
+- «main_action» (≤45 palabras): el diagnóstico real y directo a la duda del usuario, dicho con claridad (p. ej. que un yapeo es inmediato y no se cancela desde la app, y qué sí es posible). Es donde, si hace falta, explicas con amabilidad lo que este asistente no puede hacer.
+- «steps» (2 o 3 pasos, ≤20 palabras c/u): SOLO acciones concretas que el usuario puede hacer ahora mismo (contactar a la otra persona, usar la opción de la app, escribir al WhatsApp oficial, una recomendación preventiva). PROHIBIDO poner limitaciones del asistente («no tengo acceso…») como paso.
+- «important» (≤25 palabras o null): seguridad o recomendación preventiva; no repitas advertencias.
+- «more» (0-3 detalles de ≤25 palabras) para desplegar.
 
 SALIDA: responde ÚNICAMENTE un objeto JSON válido, sin markdown ni texto extra, con estas claves exactas:
-{"actor":"receiver|sender|unknown","intent":"incoming_payment_not_visible|fake_receipt_suspicion|sent_payment_not_visible_to_me|sent_payment_not_received_by_other|ambiguous|account_access_or_reversal_request|contact_support|other","needs_clarification":boolean,"clarifying_question":string|null,"quick_replies":[string],"route":"receiver_verification|sender_verification|clarify|support_channel|out_of_scope","understood":string,"main_action":string|null,"steps":[string],"important":string|null,"more":[string],"source_ids":["A","B","C","D","E"],"safety_warning":boolean,"scope":"in_scope|needs_support_channel|out_of_scope","follow_up":string|null}
-Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuentes realmente aplicadas. follow_up solo si aporta (una pregunta corta) o null.`;
+{"actor":"receiver|sender|unknown","intent":"incoming_payment_not_visible|fake_receipt_suspicion|sent_payment_not_visible_to_me|sent_payment_not_received_by_other|mistaken_payment_sent|ambiguous|account_access_or_reversal_request|contact_support|other","needs_clarification":boolean,"clarifying_question":string|null,"quick_replies":[string],"route":"receiver_verification|sender_verification|clarify|support_channel|out_of_scope","understood":string,"main_action":string|null,"steps":[string],"important":string|null,"more":[string],"source_ids":["A","B","C","D","E","F"],"safety_warning":boolean,"scope":"in_scope|needs_support_channel|out_of_scope","follow_up":string|null}
+Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuentes realmente aplicadas (vacío si no aplica ninguna). follow_up solo si aporta (una pregunta corta) o null.`;
       const L = {
         actor: {
           receiver: "Receptor (espera recibir dinero)",
@@ -985,6 +1166,7 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
             "Yapeo enviado que no veo en mis movimientos",
           sent_payment_not_received_by_other:
             "Yapeo enviado que la otra persona no ve",
+          mistaken_payment_sent: "Yapeo enviado por error",
           ambiguous: "Consulta ambigua",
           account_access_or_reversal_request: "Pedido de acceso o reversión",
           contact_support: "Contacto con soporte",
@@ -1013,6 +1195,13 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
       const log = $("log"),
         q = $("q"),
         go = $("go");
+      const AV = () => {
+        const e = h("span", "av");
+        e.setAttribute("aria-hidden", "true");
+        e.innerHTML =
+          '<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#742284"/><path d="M9.5 14a5.5 5.5 0 0 1 5.5-5.5h6a5.5 5.5 0 0 1 5.5 5.5v5a5.5 5.5 0 0 1-5.5 5.5h-3.6l-3.7 3.3c-.6.5-1.4.1-1.4-.7v-2.6A5.5 5.5 0 0 1 9.5 19z" fill="#fff"/><circle cx="15" cy="16" r="1.4" fill="#742284"/><circle cx="21" cy="16" r="1.4" fill="#742284"/><path d="M14.8 19.6q3.2 2.4 6.4 0" stroke="#0FCCB3" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="29" cy="8" r="3.4" fill="#0FCCB3" stroke="#fff" stroke-width="1.6"/></svg>';
+        return e;
+      };
       let hist = [],
         busy = false,
         sampleP = null,
@@ -1049,16 +1238,27 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
         $("faq").appendChild(d);
       });
 
-       function getSample() {
-        return Promise.resolve(async (msgs) => {
-          const res = await fetch("/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ msgs }),
+      function getSample() {
+        if (!sampleP)
+          sampleP = Promise.resolve(async function (msgs) {
+            const r = await fetch("/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ messages: msgs }),
+            });
+            if (!r.ok) throw new Error("http " + r.status);
+            const d = await r.json();
+            const text =
+              typeof d.text === "string"
+                ? d.text
+                : typeof d.reply === "string"
+                  ? d.reply
+                  : Array.isArray(d.content)
+                    ? d.content.map((x) => (x && x.text) || "").join("")
+                    : "";
+            return { text };
           });
-          if (!res.ok) throw new Error("server_error");
-          return await res.json();
-        });
+        return sampleP;
       }
       function parse(txt) {
         const s = String(txt || "").replace(/```json|```/g, "");
@@ -1084,7 +1284,7 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
             (x) => typeof x === "string" && x.trim(),
           );
         const S = (v) => (typeof v === "string" && v.trim() ? v : null);
-        o.steps = A(o.steps).slice(0, 4);
+        o.steps = A(o.steps).slice(0, 3);
         o.more = A(o.more).slice(0, 3);
         o.quick_replies = A(o.quick_replies).slice(0, 3);
         o.source_ids = A(o.source_ids).filter((x) => SRC[x]);
@@ -1148,8 +1348,7 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
       }
       function render(o, msg) {
         const row = h("div", "row"),
-          av = h("span", "av", "y");
-        av.setAttribute("aria-hidden", "true");
+          av = AV();
         const c = h("div", "bub");
         row.append(av, c);
         let i = 0;
@@ -1165,7 +1364,12 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
           sec(null).appendChild(h("p", "ask", o.clarifying_question));
         else {
           if (o.main_action)
-            sec("Qué debes hacer").appendChild(h("p", "main", o.main_action));
+            sec(
+              o.route === "out_of_scope"
+                ? "Sobre este asistente"
+                : "Qué debes hacer",
+              "dx",
+            ).appendChild(h("p", "main", o.main_action));
           if (o.steps.length) {
             const s = sec("Pasos para resolverlo"),
               l = h("ol", "steps");
@@ -1296,20 +1500,22 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
         const ur = h("div", "row me");
         ur.appendChild(h("div", "u", text));
         log.appendChild(ur);
-        const ty = h("div", "typing");
-        ty.setAttribute("role", "status");
+        const ty = h("div", "row"),
+          tb = h("div", "bub typing");
+        tb.setAttribute("role", "status");
         const dots = h("span", "dots");
         dots.append(h("i"), h("i"), h("i"));
-        const lb = h("span", "", "Consulta recibida…");
-        ty.append(dots, lb);
+        const lb = h("span", "", "Escribiendo…");
+        tb.append(dots, lb);
+        ty.append(AV(), tb);
         log.appendChild(ty);
         toEnd(ty);
         const t1 = setTimeout(
-            () => (lb.textContent = "Interpretando tu consulta…"),
+            () => (lb.textContent = "Revisando tu consulta…"),
             900,
           ),
           t2 = setTimeout(
-            () => (lb.textContent = "Preparando la orientación…"),
+            () => (lb.textContent = "Preparando tu orientación…"),
             2200,
           );
         let node;
@@ -1331,7 +1537,7 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
       }
       (function () {
         const r = h("div", "row"),
-          a = h("span", "av", "y"),
+          a = AV(),
           b = h("div", "bub");
         b.appendChild(
           h(
@@ -1344,6 +1550,11 @@ Con aclaración: main_action=null, steps=[], more=[]. source_ids solo con fuente
         r.append(a, b);
         log.appendChild(r);
       })();
+      document.documentElement.dataset.theme = "light";
+      $("tg").onclick = () => {
+        const r = document.documentElement;
+        r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+      };
       go.onclick = send;
       q.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && !e.shiftKey) {

@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { msgs } = req.body;
+    const msgs = req.body.msgs || req.body.messages;
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
